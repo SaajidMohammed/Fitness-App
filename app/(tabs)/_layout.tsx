@@ -1,35 +1,78 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { Colors, Layout } from "@/src/constants";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+export default function TabLayout(){
+    return(
+        <Tabs
+            screenOptions={{
+                headerStyle:{
+                    backgroundColor:Colors.background
+                },
+                headerTintColor:Colors.primary,
+                tabBarStyle:{
+                    backgroundColor:Colors.surface,
+                    borderTopColor:Colors.border
+                },
+                tabBarActiveTintColor:Colors.primary,
+                tabBarInactiveTintColor:Colors.textMuted,
+                tabBarLabelStyle:{
+                    fontSize:12
+                }
+            }}
+        >
+            {/* Home Screen */}
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title:'Home',
+                    tabBarIcon: ({color,size}) => (
+                        <Ionicons name="home" size={size ?? Layout.iconSize} color={color} />
+                    )
+                }}
+            />
+            {/* Workouts Screen */}
+            <Tabs.Screen
+                name="workouts"
+                options={{
+                    title:'Workouts',
+                    tabBarIcon: ({color,size}) => (
+                        <Ionicons
+                            name="barbell"
+                            size={size ?? Layout.iconSize}
+                            color={color}
+                        />
+                    )
+                }}
+            />
+            {/* Progress */}
+            <Tabs.Screen
+                name="progress"
+                options={{
+                    title:"Progress",
+                    tabBarIcon: ({color,size}) => (
+                        <Ionicons
+                            name="stats-chart"
+                            size={size ?? Layout.iconSize}
+                            color={color}
+                        />
+                    )
+                }}
+            />
+            {/* Profile */}
+            <Tabs.Screen
+                name="profile"
+                options={{
+                    title:'Profile',
+                    tabBarIcon: ({color,size}) => (
+                        <Ionicons
+                            name="person"
+                            size={size ?? Layout.iconSize}
+                            color={color}
+                        />
+                    )
+                }}
+            />
+        </Tabs>
+    )
 }

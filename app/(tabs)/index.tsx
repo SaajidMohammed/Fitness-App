@@ -1,98 +1,150 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { mockUser } from "@/src/data";
+import { SectionHeader, StatCard } from "@/src/components";
+import { Colors, Layout, Spacing, FontSize } from "@/src/constants";
+import {
+  getTotalWorkouts,
+  getActiveDays,
+  getCurrentWeight,
+} from "@/src/utils";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const totalWorkouts = getTotalWorkouts();
+  const activeDays = getActiveDays();
+  const currentWeight = getCurrentWeight();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* 👋 Welcome Section */}
+      <View style={styles.header}>
+        <Text style={styles.greeting}>Hey 👋</Text>
+        <Text style={styles.username}>{mockUser.name}</Text>
+        <Text style={styles.subText}>
+          Let’s work towards your goal:{" "}
+          <Text style={styles.highlight}>{mockUser.goal}</Text>
+        </Text>
+      </View>
+
+      {/* 📊 Quick Stats */}
+      <SectionHeader title="Quick Stats" />
+      <View style={styles.statsRow}>
+        <StatCard label="Workouts Done" value={totalWorkouts} />
+        <View style={styles.spacer} />
+        <StatCard label="Active Days" value={activeDays} />
+      </View>
+
+      <View style={styles.statsRow}>
+        <StatCard label="Current Weight" value={`${currentWeight} kg`} />
+        <View style={styles.spacer} />
+        <StatCard label="Height" value={`${mockUser.heightCm} cm`} />
+      </View>
+
+      {/* 🎯 Goal Section */}
+      <SectionHeader title="Your Fitness Goal" />
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>{mockUser.goal}</Text>
+        <Text style={styles.cardText}>
+          You are currently at an{" "}
+          <Text style={styles.highlight}>{mockUser.level}</Text> level.
+          Stay consistent with your workouts and track your progress
+          daily to achieve better results.
+        </Text>
+      </View>
+
+      {/* 🔥 Motivation */}
+      <SectionHeader title="Today’s Motivation" />
+      <View style={styles.motivationCard}>
+        <Text style={styles.motivationText}>
+          “Discipline beats motivation. Show up even on low-energy days.”
+        </Text>
+      </View>
+
+      {/* 💡 Tip */}
+      <SectionHeader title="Fitness Tip" />
+      <View style={styles.tipCard}>
+        <Text style={styles.tipText}>
+          💧 Stay hydrated and focus on proper form rather than lifting
+          heavier weights. Consistency matters more than intensity.
+        </Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  content: {
+    padding: Layout.screenPadding,
+    paddingBottom: Layout.screenPadding * 2,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  header: {
+    marginBottom: Spacing.lg,
+  },
+  greeting: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+  },
+  username: {
+    fontSize: FontSize.xxl,
+    fontWeight: "700",
+    color: Colors.textPrimary,
+  },
+  subText: {
+    marginTop: Spacing.xs,
+    color: Colors.textSecondary,
+  },
+  highlight: {
+    color: Colors.primary,
+    fontWeight: "600",
+  },
+  statsRow: {
+    flexDirection: "row",
+    marginBottom: Spacing.md,
+  },
+  spacer: {
+    width: Spacing.md,
+  },
+  card: {
+    backgroundColor: Colors.surface,
+    padding: Spacing.md,
+    borderRadius: Layout.cardRadius,
+  },
+  cardTitle: {
+    fontSize: FontSize.lg,
+    fontWeight: "600",
+    color: Colors.textPrimary,
+    marginBottom: Spacing.xs,
+  },
+  cardText: {
+    color: Colors.textSecondary,
+    lineHeight: 22,
+  },
+  motivationCard: {
+    backgroundColor: Colors.card,
+    padding: Spacing.md,
+    borderRadius: Layout.cardRadius,
+  },
+  motivationText: {
+    fontSize: FontSize.md,
+    color: Colors.textPrimary,
+    textAlign: "center",
+    fontStyle: "italic",
+  },
+  tipCard: {
+    backgroundColor: Colors.surface,
+    padding: Spacing.md,
+    borderRadius: Layout.cardRadius,
+  },
+  tipText: {
+    color: Colors.textSecondary,
+    lineHeight: 22,
   },
 });

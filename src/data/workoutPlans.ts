@@ -1,0 +1,42 @@
+export const workoutPlans = [
+  {
+    id: "push",
+    title: "Push Day",
+    category: "Strength",
+    durationMin: 45,
+    calories: 320,
+    exerciseIds: ["e1", "e2", "e3", "e4"],
+  },
+  {
+    id: "pull",
+    title: "Pull Day",
+    category: "Strength",
+    durationMin: 50,
+    calories: 350,
+    exerciseIds: ["e5", "e6", "e7", "e8"],
+  },
+  {
+    id: "legs",
+    title: "Leg Day",
+    category: "Strength",
+    durationMin: 60,
+    calories: 450,
+    exerciseIds: ["e9", "e10", "e11", "e12"],
+  },
+  {
+    id: "cardio",
+    title: "Cardio Blast",
+    category: "Cardio",
+    durationMin: 30,
+    calories: 280,
+    exerciseIds: ["e13", "e14", "e15"],
+  },
+  {
+    id: "core",
+    title: "Core & Abs",
+    category: "Core",
+    durationMin: 25,
+    calories: 200,
+    exerciseIds: ["e16", "e17", "e18"],
+  },
+];
